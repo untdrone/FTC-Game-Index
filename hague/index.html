@@ -63,5 +63,24 @@ function filterTeams(){
 <tr><td><b>3954</b> Pink to the Future</td><td><a href="#match-Q3">Q3</a> (Red, 6:10), <a href="#match-Q4">Q4</a> (Red, 9:15), <a href="#match-Q5">Q5</a> (Red, 12:20), <a href="#match-Q8">Q8</a> (Blue, 21:35), <a href="#match-Q12">Q12</a> (Red, 33:55), <a href="#match-Q13">Q13</a> (Blue, 37:00)</td></tr><tr><td><b>10183</b> F.R.O.G. Frog Robots Of Germany</td><td><a href="#match-Q2">Q2</a> (Red, 3:05), <a href="#match-Q3">Q3</a> (Blue, 6:10), <a href="#match-Q5">Q5</a> (Blue, 12:20), <a href="#match-Q9">Q9</a> (Red, 24:40), <a href="#match-Q11">Q11</a> (Red, 30:50), <a href="#match-Q14">Q14</a> (Blue, 40:05)</td></tr><tr><td><b>12475</b> Chilling Chinchillas</td><td><a href="#match-Q2">Q2</a> (Blue, 3:05), <a href="#match-Q3">Q3</a> (Red, 6:10), <a href="#match-Q6">Q6</a> (Red, 15:25), <a href="#match-Q8">Q8</a> (Red, 21:35), <a href="#match-Q10">Q10</a> (Blue, 27:45), <a href="#match-Q12">Q12</a> (Blue, 33:55), <a href="#match-M1">M1</a> (Red, 43:10), <a href="#match-M2">M2</a> (Red, 46:15)</td></tr><tr><td><b>23452</b> TieWraps</td><td><a href="#match-Q2">Q2</a> (Red, 3:05), <a href="#match-Q4">Q4</a> (Red, 9:15), <a href="#match-Q7">Q7</a> (Red, 18:30), <a href="#match-Q9">Q9</a> (Blue, 24:40), <a href="#match-Q10">Q10</a> (Blue, 27:45), <a href="#match-Q13">Q13</a> (Red, 37:00), <a href="#match-M1">M1</a> (Blue, 43:10), <a href="#match-M2">M2</a> (Blue, 46:15)</td></tr><tr><td><b>24090</b> Trojan Robotics</td><td><a href="#match-Q1">Q1</a> (Blue, 0:00), <a href="#match-Q5">Q5</a> (Blue, 12:20), <a href="#match-Q7">Q7</a> (Blue, 18:30), <a href="#match-Q8">Q8</a> (Red, 21:35), <a href="#match-Q11">Q11</a> (Blue, 30:50), <a href="#match-Q12">Q12</a> (Red, 33:55), <a href="#match-M1">M1</a> (Red, 43:10), <a href="#match-M2">M2</a> (Red, 46:15)</td></tr><tr><td><b>27706</b> It worked yesterday</td><td><a href="#match-Q1">Q1</a> (Red, 0:00), <a href="#match-Q3">Q3</a> (Blue, 6:10), <a href="#match-Q6">Q6</a> (Red, 15:25), <a href="#match-Q7">Q7</a> (Blue, 18:30), <a href="#match-Q10">Q10</a> (Red, 27:45), <a href="#match-Q13">Q13</a> (Blue, 37:00), <a href="#match-Q14">Q14</a> (Red, 40:05)</td></tr><tr><td><b>36912</b> Tilcayo Robotics</td><td><a href="#match-Q2">Q2</a> (Blue, 3:05), <a href="#match-Q4">Q4</a> (Blue, 9:15), <a href="#match-Q7">Q7</a> (Red, 18:30), <a href="#match-Q8">Q8</a> (Blue, 21:35), <a href="#match-Q11">Q11</a> (Red, 30:50), <a href="#match-Q14">Q14</a> (Red, 40:05)</td></tr><tr><td><b>37045</b> Royal Frogs</td><td><a href="#match-Q1">Q1</a> (Blue, 0:00), <a href="#match-Q5">Q5</a> (Red, 12:20), <a href="#match-Q6">Q6</a> (Blue, 15:25), <a href="#match-Q9">Q9</a> (Blue, 24:40), <a href="#match-Q10">Q10</a> (Red, 27:45), <a href="#match-Q12">Q12</a> (Blue, 33:55), <a href="#match-Q14">Q14</a> (Blue, 40:05), <a href="#match-M1">M1</a> (Blue, 43:10), <a href="#match-M2">M2</a> (Blue, 46:15)</td></tr><tr><td><b>37548</b> RTF - Robotic Tech Frox</td><td><a href="#match-Q1">Q1</a> (Red, 0:00), <a href="#match-Q4">Q4</a> (Blue, 9:15), <a href="#match-Q6">Q6</a> (Blue, 15:25), <a href="#match-Q9">Q9</a> (Red, 24:40), <a href="#match-Q11">Q11</a> (Blue, 30:50), <a href="#match-Q13">Q13</a> (Red, 37:00)</td></tr>
 </tbody></table>
 <p>Windows were located from the announcer-audio transcript and verified against the livestream&rsquo;s on-screen scoreboard (match number, team numbers, and countdown timer) for every match in the video, and against official FTC Event Web results.</p>
+<p style="color:var(--muted,#666);font-size:.88rem;text-align:center">Visits: <b id="visits">&hellip;</b></p>
 </div>
+<script data-goatcounter="https://lifanjiang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('visits');
+  if(!el) return;
+  var wrap=el.parentNode, tries=0;
+  var t=setInterval(function(){
+    if(window.goatcounter && window.goatcounter.get_data){
+      clearInterval(t);
+      var p=window.goatcounter.get_data()['p'];
+      fetch('https://lifanjiang.goatcounter.com/counter/'+encodeURIComponent(p)+'.json')
+        .then(function(r){if(!r.ok) throw new Error('no count'); return r.json();})
+        .then(function(d){el.textContent=d.count;})
+        .catch(function(){wrap.remove();});
+    } else if(++tries>50){ clearInterval(t); wrap.remove(); }
+  },100);
+})();
+</script>
 </body></html>
