@@ -123,7 +123,7 @@ function matchKey(m){
   rows.forEach(function(r){evs[r.e]=1;});
   count.textContent = rows.length ? rows.length + ' match' + (rows.length>1?'es':'') + ' across ' + Object.keys(evs).length + ' qualifier' + (Object.keys(evs).length>1?'s':'') : 'No matches found for "' + input.value.trim() + '".';
   if(!rows.length){ results.innerHTML=''; return; }
-  var h = '<table><tr><th>Event</th><th>Match</th><th>Team</th><th>Score</th><th>W/L</th><th></th></tr>';
+  var h = '<table><tr><th>Event</th><th>Match</th><th>Team</th><th>Score (R&ndash;B)</th><th>W/L</th><th></th></tr>';
   rows.forEach(function(r){
     var nm = nameOf(r.e, r.team);
     var teamCell = esc(r.team) + (nm ? ' ' + esc(nm) : '') + '<br><span class="meta">' + r.alliance + ' with ' + r.partner.map(function(p){return esc(p)+' '+esc(nameOf(r.e,p));}).join(', ') + '</span>';
